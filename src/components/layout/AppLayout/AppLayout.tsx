@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Layout } from "antd";
-import { Content as LayoutContent } from "antd/es/layout/layout";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ServicesProvider } from "@/components/sections/Services/ServicesContext";
@@ -15,7 +14,7 @@ export function AppLayout({ children }: AppLayoutProps) {
     <Layout className={styles.layout}>
       <Header />
       <ServicesProvider>
-        <LayoutContent className={styles.main}>{children}</LayoutContent>
+        <main className={styles.main}>{children}</main>
         <Footer />
       </ServicesProvider>
     </Layout>

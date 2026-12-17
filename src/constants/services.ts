@@ -18,6 +18,7 @@ export interface DetailRow {
 export interface ExplorerItem {
   id: string;
   kind: ItemKind;
+  publicPath?: string;
   title: string;
   description: string;
   accent: AccentColor;
