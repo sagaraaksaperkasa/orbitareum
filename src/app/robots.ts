@@ -18,7 +18,7 @@ const SEARCH_AND_ASSISTANT_BOTS = [
 
 export default function robots(): MetadataRoute.Robots {
   const rules: NonNullable<MetadataRoute.Robots["rules"]> = [
-    { userAgent: "*", allow: "/" },
+    { userAgent: "*", allow: "/", disallow: "/api/" },
     { userAgent: SEARCH_AND_ASSISTANT_BOTS, allow: "/" },
   ];
 

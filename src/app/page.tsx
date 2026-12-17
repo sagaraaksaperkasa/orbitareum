@@ -42,8 +42,8 @@ export default function Home() {
                 <Text>{navigationContent.placeholderText}</Text>
               </section>
             ))}
-          <Contact />
         </Container>
+        <Contact />
       </AppLayout>
     </>
   );

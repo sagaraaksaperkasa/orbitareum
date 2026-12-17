@@ -13,7 +13,7 @@ Website company profile untuk **Orbitareum**, partner IT satu pintu (software, i
 
 ## Aturan Wajib
 
-1. **Selalu baca `docs/design-system.md`** sebelum membuat atau mengubah UI. Jangan hardcode warna, spacing, atau radius yang sudah ada tokennya.
+1. **Selalu baca `.github/design-system.md`** sebelum membuat atau mengubah UI. Jangan hardcode warna, spacing, atau radius yang sudah ada tokennya.
 2. **Gunakan komponen Ant Design** (`Layout`, `Flex`, `Typography`, `Button`, `Menu`, `Drawer`, `Grid`, `Tag`, dll.) sebelum membuat komponen custom.
 3. **Server Component secara default.** Tambahkan `"use client"` hanya jika butuh state, effect, atau event handler, dan buat komponen client sekecil mungkin.
 4. **TypeScript ketat**: tanpa `any`, props diberi tipe eksplisit, gunakan `interface` untuk props.

@@ -1,0 +1,514 @@
+.widget {
+  position: fixed;
+  z-index: 900;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.launcher {
+  position: relative;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  cursor: pointer;
+  font-size: 21px;
+  transition:
+    transform 160ms ease-out,
+    background-color 160ms ease-out;
+}
+
+.launcher:hover {
+  transform: translateY(-2px);
+}
+
+.launcher:focus-visible,
+.tooltipClose:focus-visible,
+.iconButton:focus-visible,
+.sendButton:focus-visible,
+.stopButton:focus-visible,
+.suggestion:focus-visible,
+.handoffButton:focus-visible,
+.footer a:focus-visible,
+.errorActions a:focus-visible,
+.errorActions button:focus-visible {
+  outline: 2px solid var(--color-tertiary);
+  outline-offset: 3px;
+}
+
+.statusDot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--color-btn-bg);
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-3));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-container);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.tooltipClose {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.panel {
+  position: fixed;
+  z-index: 901;
+  right: var(--space-4);
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  display: flex;
+  width: 380px;
+  height: min(460px, calc(100svh - 120px));
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  animation: panel-enter 180ms ease-out both;
+}
+
+.header {
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-container);
+}
+
+.headerContent {
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.headerIcon:global(.ant-avatar) {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-tertiary);
+  background: var(--color-surface-container-high);
+  color: var(--color-primary);
+}
+
+.headerText {
+  min-width: 0;
+  flex: 1;
+  gap: 0;
+}
+
+.headerText > :first-child {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerStatus:global(.ant-badge) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.headerStatus :global(.ant-badge-status-dot) {
+  width: 7px;
+  height: 7px;
+}
+
+.headerStatus :global(.ant-badge-status-text) {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.iconButton:global(.ant-btn) {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--color-text-muted);
+}
+
+.iconButton:global(.ant-btn):hover {
+  color: var(--color-text);
+  background: var(--color-surface-container-high);
+}
+
+.conversation {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3);
+  scrollbar-width: none;
+}
+
+.conversation::-webkit-scrollbar {
+  display: none;
+}
+
+.messages {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.messageRow {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+}
+
+.userRow {
+  justify-content: flex-end;
+}
+
+.assistantRow {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.botAvatar:global(.ant-avatar) {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  margin-top: var(--space-1);
+  background: var(--color-surface-container-high);
+  color: var(--color-tertiary);
+}
+
+.messageBubble {
+  min-width: 0;
+  max-width: 88%;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+  padding: var(--space-3);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.messageBubble p {
+  margin: 0;
+}
+
+.userBubble {
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+}
+
+.assistantBubble {
+  max-width: calc(100% - 36px);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-container-high);
+  color: var(--color-text);
+}
+
+.errorBubble {
+  border: 1px solid var(--color-error);
+}
+
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 18px;
+}
+
+.typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  animation: typing-pulse 900ms ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.errorActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: 12px;
+}
+
+.errorActions a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.suggestions {
+  min-width: 0;
+  margin-top: calc(var(--space-8) + var(--space-2));
+}
+
+.suggestionsHeading:global(.ant-typography) {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.suggestionList {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.suggestion:global(.ant-btn) {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-3);
+  border-color: var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-container);
+  color: var(--color-text);
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.suggestion:global(.ant-btn) > :global(.ant-btn-icon) {
+  color: var(--color-text-muted);
+}
+
+.suggestion:global(.ant-btn):hover {
+  border-color: var(--color-tertiary);
+  color: var(--color-text);
+}
+
+.handoff {
+  margin-top: var(--space-3);
+}
+
+.handoffButton:global(.ant-btn) {
+  height: 38px;
+  border-radius: var(--radius-button);
+  font-weight: 500;
+}
+
+.composer {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-container-low);
+}
+
+.input:global(.ant-input) {
+  min-height: 34px;
+  min-width: 0;
+  flex: 1;
+  padding-block: 4px;
+  resize: none;
+  border-color: var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface-container);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.panel .input:global(.ant-input):focus {
+  border-width: 1px;
+  border-color: var(--color-tertiary);
+  box-shadow: none;
+  outline: none;
+}
+
+.input:global(.ant-input)::placeholder {
+  color: var(--color-text-muted);
+}
+
+.sendButton:global(.ant-btn) {
+  width: 36px;
+  min-width: 36px;
+  height: 34px;
+  border-color: var(--color-tertiary);
+  border-radius: var(--radius-button);
+  background: var(--color-tertiary);
+  color: var(--color-primary);
+}
+
+.panel .sendButton:global(.ant-btn-primary) {
+  border-color: var(--color-tertiary);
+  background: var(--color-tertiary);
+  color: var(--color-btn-bg);
+}
+
+.panel .sendButton:global(.ant-btn-primary):not(:disabled):hover {
+  border-color: var(--color-tertiary);
+  background: var(--color-tertiary);
+  color: var(--color-btn-bg);
+}
+
+.panel .sendButton:global(.ant-btn-primary):disabled {
+  border-color: var(--color-tertiary);
+  background: var(--color-tertiary);
+  color: var(--color-btn-bg);
+}
+
+.stopButton:global(.ant-btn) {
+  position: absolute;
+  right: var(--space-3);
+  bottom: calc(100% + var(--space-2));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface-container);
+  color: var(--color-text);
+}
+
+.footer {
+  padding: 0 var(--space-3) var(--space-2);
+  background: var(--color-surface-container-low);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.footerContent {
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.footerContent > :first-child {
+  min-width: 0;
+  flex: 1;
+  max-width: 240px;
+}
+
+.footerContent > :first-child:global(.ant-typography) {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+  color: var(--color-primary-soft);
+  font-size: 11px;
+  text-underline-offset: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+:global(body.chat-scroll-locked) {
+  overflow: hidden;
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 767px) {
+  .widget {
+    right: var(--space-4);
+  }
+
+  .panel {
+    inset: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  .input:global(.ant-input) {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .typing i {
+    animation: none;
+    transition: none;
+  }
+
+  .panel {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Layout } from "antd";
+import { ChatWidgetMount } from "@/components/chat/ChatWidgetMount";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ServicesProvider } from "@/components/sections/Services/ServicesContext";
@@ -17,6 +18,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         <main className={styles.main}>{children}</main>
         <Footer />
       </ServicesProvider>
+      <ChatWidgetMount />
     </Layout>
   );
 }

@@ -3,7 +3,7 @@ import {
   EMAIL_DEFAULT_SUBJECT,
   WHATSAPP_DEFAULT_MESSAGE,
   WHATSAPP_NUMBER,
-} from "@/constants/contact";
+} from "@/constants/contactDetails";
 
 export function buildWhatsAppUrl(message?: string): string {
   const text = encodeURIComponent(message ?? WHATSAPP_DEFAULT_MESSAGE);

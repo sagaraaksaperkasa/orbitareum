@@ -7,6 +7,13 @@
   --color-text-subtle: rgba(255, 255, 255, 0.4);
   --color-primary: #6d5df6;
   --color-primary-soft: #c4b5fd;
+  --color-tertiary: #6366f1;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-surface-container: #18181b;
+  --color-surface-container-high: #202027;
+  --color-surface-container-low: #131316;
   --color-glow-blue: #7d8bff;
   --color-glow-purple: #8b5cf6;
   --color-btn-bg: #ffffff;
