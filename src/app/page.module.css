@@ -1,0 +1,9 @@
+.placeholder {
+  display: flex;
+  min-height: 400px;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-subtle);
+  scroll-margin-top: calc(56px + var(--space-6));
+}

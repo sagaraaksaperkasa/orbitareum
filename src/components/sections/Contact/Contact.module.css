@@ -1,0 +1,330 @@
+.section {
+  --services-accent-green: #34d399;
+
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--space-16);
+  scroll-margin-top: calc(56px + var(--space-6));
+}
+
+.glowLayer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.glowBlue,
+.glowPurple {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.55;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.glowBlue {
+  top: 44%;
+  left: 36%;
+  width: 700px;
+  height: 420px;
+  background: var(--color-glow-blue);
+}
+
+.glowPurple {
+  top: 58%;
+  left: 68%;
+  width: 600px;
+  height: 360px;
+  background: var(--color-glow-purple);
+}
+
+.heading:global(.ant-typography) {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.subheading:global(.ant-typography) {
+  margin: var(--space-1) 0 var(--space-6);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channelItem {
+  min-width: 0;
+  height: 100%;
+}
+
+.channelCard {
+  display: block;
+  height: 100%;
+  padding: calc(var(--space-4) + var(--space-1));
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    border-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.channelCard:hover {
+  border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
+  color: var(--color-text);
+}
+
+.channelCard:focus-visible {
+  outline: 2px solid var(--color-primary-soft);
+  outline-offset: 3px;
+}
+
+.channelTop,
+.channelIdentity,
+.channelText,
+.channelAction {
+  display: flex;
+}
+
+.channelTop {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.channelIdentity {
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.channelIcon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--accent-color);
+  color: var(--color-btn-text);
+  font-size: 15px;
+}
+
+.emailIcon {
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+}
+
+.channelText {
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.channelTitle {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.channelDetail {
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.channelAction {
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.channelAction :global(.anticon) {
+  transition: transform 180ms ease-out;
+}
+
+.channelCard:hover .channelAction :global(.anticon) {
+  transform: translateX(2px);
+}
+
+.channelDescription {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cta {
+  position: relative;
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-16);
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--space-16) var(--space-4);
+  text-align: center;
+}
+
+.ctaGlow {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(720px, 100%);
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--services-accent-green) 30%, transparent) 0%,
+    transparent 70%
+  );
+  filter: blur(72px);
+  opacity: 0.9;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.ctaIcon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--services-accent-green);
+  color: var(--color-btn-text);
+  font-size: 15px;
+}
+
+.ctaHeading:global(.ant-typography) {
+  margin: var(--space-6) 0 0;
+  color: var(--color-text);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ctaSubheading:global(.ant-typography) {
+  max-width: 480px;
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ctaButtons:global(.ant-flex) {
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.primaryButton:global(.ant-btn) {
+  border-radius: var(--radius-pill);
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.secondaryButton:global(.ant-btn) {
+  border-color: var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.primaryButton:global(.ant-btn):focus-visible,
+.secondaryButton:global(.ant-btn):focus-visible {
+  outline: 2px solid var(--color-primary-soft);
+  outline-offset: 3px;
+}
+
+@media (min-width: 576px) {
+  .ctaButtons:global(.ant-flex) {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-24);
+  }
+
+  .channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cta {
+    min-height: 440px;
+    margin-top: var(--space-24);
+    padding-block: var(--space-24);
+  }
+}
+
+@media (max-width: 575px) {
+  .ctaButtons:global(.ant-flex) {
+    width: 100%;
+    max-width: 280px;
+    flex-direction: column;
+  }
+
+  .ctaButtons :global(.ant-btn) {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .glowBlue,
+  .glowPurple {
+    width: 100vw;
+    height: 60vw;
+    filter: blur(100px);
+  }
+
+  .glowBlue {
+    left: 32%;
+  }
+
+  .glowPurple {
+    left: 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channelCard,
+  .channelAction :global(.anticon) {
+    transition: none;
+  }
+}

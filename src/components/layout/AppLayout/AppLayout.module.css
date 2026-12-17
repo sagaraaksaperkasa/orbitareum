@@ -1,0 +1,9 @@
+.layout {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.main {
+  width: 100%;
+  background: var(--color-bg);
+}
