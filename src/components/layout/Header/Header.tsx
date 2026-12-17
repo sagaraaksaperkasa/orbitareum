@@ -63,6 +63,7 @@ export function Header() {
       <Drawer
         title={navigationContent.drawerTitle}
         placement="right"
+        size="min(378px, 100%)"
         open={drawerOpen}
         onClose={closeDrawer}
         classNames={{ close: styles.drawerClose, body: styles.drawerBody }}

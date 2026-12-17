@@ -3,6 +3,12 @@
   background: var(--color-bg);
 }
 
+@supports (min-height: 100svh) {
+  .layout {
+    min-height: 100svh;
+  }
+}
+
 .main {
   width: 100%;
   background: var(--color-bg);

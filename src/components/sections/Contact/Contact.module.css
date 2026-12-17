@@ -11,9 +11,8 @@
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: clip;
   width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
   pointer-events: none;
 }
 
@@ -308,17 +307,27 @@
 @media (max-width: 767px) {
   .glowBlue,
   .glowPurple {
-    width: 100vw;
-    height: 60vw;
+    width: 70%;
+    height: 30%;
     filter: blur(100px);
   }
 
   .glowBlue {
-    left: 32%;
+    left: 35%;
   }
 
   .glowPurple {
-    left: 70%;
+    left: 65%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .glowBlue {
+    width: 70%;
+  }
+
+  .glowPurple {
+    width: 60%;
   }
 }
 
