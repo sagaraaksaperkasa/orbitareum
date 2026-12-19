@@ -1,8 +1,8 @@
 import { StarOutlined } from "@ant-design/icons";
 import { Avatar, Button } from "antd";
+import ReactMarkdown from "react-markdown";
 import { chatCopy } from "@/constants/chat";
 import { buildWhatsAppUrl } from "@/lib/contactLinks";
-import { formatAssistantText } from "@/lib/formatAssistantText";
 import styles from "./Chat.module.css";
 
 export interface ChatMessageData {
@@ -22,9 +22,6 @@ interface ChatMessageProps {
 
 export function ChatMessage({ message, onRetry }: ChatMessageProps) {
   const isUser = message.role === "user";
-  const content = isUser
-    ? message.content
-    : formatAssistantText(message.content);
   return (
     <article
       className={`${styles.messageRow} ${isUser ? styles.userRow : styles.assistantRow}`}
@@ -46,7 +43,11 @@ export function ChatMessage({ message, onRetry }: ChatMessageProps) {
             <i />
           </span>
         ) : (
-          <p>{content}</p>
+          isUser ? (
+            <p>{message.content}</p>
+          ) : (
+            <ReactMarkdown>{message.content}</ReactMarkdown>
+          )
         )}
         {message.isError && (
           <div className={styles.errorActions}>

@@ -99,6 +99,19 @@
   animation: panel-enter 180ms ease-out both;
 }
 
+.fullScreen {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+}
+
 .header {
   min-height: 56px;
   padding: var(--space-2) var(--space-3);
@@ -239,6 +252,89 @@
   border: 1px solid var(--color-border);
   background: var(--color-surface-container-high);
   color: var(--color-text);
+  white-space: normal;
+}
+
+.assistantBubble > :first-child {
+  margin-top: 0;
+}
+
+.assistantBubble > :last-child {
+  margin-bottom: 0;
+}
+
+.assistantBubble p + p {
+  margin-top: var(--space-2);
+}
+
+.assistantBubble h1,
+.assistantBubble h2,
+.assistantBubble h3,
+.assistantBubble h4,
+.assistantBubble h5,
+.assistantBubble h6 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.assistantBubble ul,
+.assistantBubble ol {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-6);
+}
+
+.assistantBubble li + li {
+  margin-top: var(--space-1);
+}
+
+.assistantBubble pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: var(--space-2) 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-button);
+  background: var(--color-surface-container);
+  white-space: pre;
+}
+
+.assistantBubble code {
+  border-radius: var(--radius-button);
+  background: var(--color-surface-container);
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.assistantBubble pre code {
+  background: transparent;
+  overflow-wrap: normal;
+}
+
+.assistantBubble blockquote {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-tertiary);
+  color: var(--color-text-muted);
+}
+
+.assistantBubble a {
+  color: var(--color-primary-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.assistantBubble table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.assistantBubble th,
+.assistantBubble td {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  text-align: left;
 }
 
 .errorBubble {
@@ -415,6 +511,10 @@
   line-height: 1.25;
 }
 
+.fullScreen .footer {
+  padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
+}
+
 .footerContent {
   width: 100%;
   min-width: 0;
@@ -484,16 +584,6 @@
 @media (max-width: 767px) {
   .widget {
     right: var(--space-4);
-  }
-
-  .panel {
-    inset: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    min-height: 0;
-    border-radius: 16px;
   }
 
   .input:global(.ant-input) {

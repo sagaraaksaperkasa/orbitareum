@@ -7,7 +7,10 @@ import {
 import { chatLimits } from "@/constants/chat";
 import { SITE_URL } from "@/constants/site";
 import { getGroqClient, getGroqModel } from "@/lib/groq";
-import { SYSTEM_PROMPT } from "@/lib/chatPrompt";
+import {
+  CHAT_COMPLETION_PARAMS,
+  SYSTEM_PROMPT,
+} from "@/lib/chatPrompt";
 import { validateChatRequest } from "@/lib/chatValidation";
 import type { ChatRequestMessage } from "@/lib/chatValidation";
 import { checkChatRateLimit } from "@/lib/rateLimit";
@@ -201,8 +204,7 @@ export async function POST(request: Request): Promise<Response> {
         messages,
         model: getGroqModel(),
         stream: true,
-        temperature: 0.4,
-        max_tokens: 450,
+        ...CHAT_COMPLETION_PARAMS,
       },
       { signal: abortController.signal },
     );

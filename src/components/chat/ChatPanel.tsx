@@ -8,7 +8,7 @@ import {
   SendOutlined,
   StopOutlined,
 } from "@ant-design/icons";
-import { Avatar, Badge, Button, Flex, Input, Typography } from "antd";
+import { Avatar, Badge, Button, Flex, Grid, Input, Typography } from "antd";
 import type { TextAreaRef } from "antd/es/input/TextArea";
 import {
   useCallback,
@@ -30,6 +30,11 @@ interface ChatPanelProps {
 
 interface ErrorPayload {
   error?: unknown;
+}
+
+interface MobileViewport {
+  height: number;
+  top: number;
 }
 
 const { Text } = Typography;
@@ -59,6 +64,10 @@ export function ChatPanel({ onClose }: ChatPanelProps) {
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [showHandoff, setShowHandoff] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [mobileViewport, setMobileViewport] =
+    useState<MobileViewport | null>(null);
+  const screens = Grid.useBreakpoint();
+  const isMobileOrTablet = !screens.lg;
   const textareaRef = useRef<TextAreaRef>(null);
   const panelRef = useRef<HTMLElement>(null);
   const conversationRef = useRef<HTMLDivElement>(null);
@@ -69,8 +78,8 @@ export function ChatPanel({ onClose }: ChatPanelProps) {
   );
 
   useEffect(() => {
-    textareaRef.current?.focus();
-  }, []);
+    if (screens.lg) textareaRef.current?.focus();
+  }, [screens.lg]);
 
   useEffect(() => {
     const handleDocumentKeyDown = (event: KeyboardEvent) => {
@@ -105,19 +114,37 @@ export function ChatPanel({ onClose }: ChatPanelProps) {
   }, [onClose]);
 
   useEffect(() => {
-    const body = document.body;
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
-    const updateScrollLock = () => {
-      body.classList.toggle("chat-scroll-locked", mediaQuery.matches);
+    if (!isMobileOrTablet) return;
+
+    const viewport = window.visualViewport;
+    const updateViewport = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      const top = viewport?.offsetTop ?? 0;
+      setMobileViewport((current) =>
+        current?.height === height && current.top === top
+          ? current
+          : { height, top },
+      );
     };
 
-    updateScrollLock();
-    mediaQuery.addEventListener("change", updateScrollLock);
+    updateViewport();
+    viewport?.addEventListener("resize", updateViewport);
+    viewport?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
     return () => {
-      mediaQuery.removeEventListener("change", updateScrollLock);
+      viewport?.removeEventListener("resize", updateViewport);
+      viewport?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
+    };
+  }, [isMobileOrTablet]);
+
+  useEffect(() => {
+    const body = document.body;
+    body.classList.toggle("chat-scroll-locked", isMobileOrTablet);
+    return () => {
       body.classList.remove("chat-scroll-locked");
     };
-  }, []);
+  }, [isMobileOrTablet]);
 
   useEffect(
     () => () => {
@@ -315,8 +342,13 @@ export function ChatPanel({ onClose }: ChatPanelProps) {
       id="orbitareum-chat-panel"
       aria-label="Chat dengan asisten Orbitareum"
       aria-modal="true"
-      className={styles.panel}
+      className={`${styles.panel} ${isMobileOrTablet ? styles.fullScreen : ""}`}
       role="dialog"
+      style={
+        isMobileOrTablet && mobileViewport
+          ? { height: mobileViewport.height, top: mobileViewport.top }
+          : undefined
+      }
     >
       <header className={styles.header}>
         <Flex align="center" className={styles.headerContent}>
